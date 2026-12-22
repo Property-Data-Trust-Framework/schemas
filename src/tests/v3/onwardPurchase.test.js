@@ -116,7 +116,22 @@ describe("Onward purchase questions after TA6 13.1 (op extension, proposed by VM
       expect(validate(data, TA6_AND_ONWARD).valid).toBe(true);
     });
 
-    test("an address needs line 1 and a postcode, and the UPRN is a number", () => {
+    test("a new build can be given without a postcode", () => {
+      const data = {
+        yesNo: "Yes",
+        dependentPropertyAddress: { line1: "Plot 12, Example Meadows" },
+        onwardOfferAccepted: {
+          yesNo: "Yes",
+          propertyDependencyBuildType: "New Build",
+        },
+      };
+      expect(validate(data, TA6_AND_ONWARD)).toEqual({
+        valid: true,
+        errors: [],
+      });
+    });
+
+    test("an address needs line 1, and the UPRN is a number", () => {
       const withAddress = (dependentPropertyAddress) =>
         validate(
           {
@@ -126,9 +141,7 @@ describe("Onward purchase questions after TA6 13.1 (op extension, proposed by VM
           },
           TA6_AND_ONWARD,
         );
-      expect(missing(withAddress({ line1: "1 Example Street" }))).toEqual([
-        "postcode",
-      ]);
+      expect(missing(withAddress({ postcode: "AB1 2CD" }))).toEqual(["line1"]);
       expect(withAddress({ ...address, uprn: "123456789012" }).valid).toBe(
         false,
       );
@@ -157,6 +170,16 @@ describe("Onward purchase questions after TA6 13.1 (op extension, proposed by VM
       expect(validate(baspiAnswer, undefined).valid).toBe(true);
       expect(validate(baspiAnswer, ["baspiV4"]).valid).toBe(true);
       expect(validate(baspiAnswer, ["baspiV5"]).valid).toBe(true);
+    });
+
+    test("BASPI still needs a postcode", () => {
+      const data = {
+        ...baspiAnswer,
+        dependentPropertyAddress: { line1: "Plot 12, Example Meadows" },
+      };
+      ["baspiV4", "baspiV5"].forEach((overlay) => {
+        expect(missing(validate(data, [overlay]))).toContain("postcode");
+      });
     });
 
     test("the address given on BASPI also answers 13.1.1.1", () => {
