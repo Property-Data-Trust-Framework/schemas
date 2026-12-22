@@ -70,6 +70,9 @@ const extensionOverlays = {
 
   // Compatibility Extensions
   ta: require("./src/schemas/v3/overlays/extensions/ta.json"),
+
+  // TA6 6th edition add-ons, not on the printed form
+  op: require("./src/schemas/v3/overlays/extensions/op.json"),
 };
 
 const overlaysMap = {
@@ -312,6 +315,7 @@ const extensionOverlayToRefs = {
   wg: ["ntsRef", "sef25Ref"],
   ac: ["ntsRef", "sef25Ref"],
   ta: ["ta6ed6CompatRef"],
+  op: ["vmcRef"],
 };
 
 // Returns the ref keys these overlays reference, or null when scoping must be

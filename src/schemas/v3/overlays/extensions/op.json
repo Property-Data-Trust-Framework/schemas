@@ -1,0 +1,140 @@
+{
+  "properties": {
+    "propertyPack": {
+      "properties": {
+        "completionAndMoving": {
+          "properties": {
+            "otherPropertyInChain": {
+              "discriminator": {
+                "propertyName": "yesNo"
+              },
+              "oneOf": [
+                {
+                  "properties": {
+                    "yesNo": {
+                      "enum": [
+                        "No"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "onwardOfferAccepted"
+                  ],
+                  "properties": {
+                    "dependentPropertyAddress": {
+                      "vmcRef": "13.1.1.1",
+                      "required": [
+                        "line1",
+                        "postcode"
+                      ],
+                      "title": "Please provide the address of the property you are purchasing, including postcode and UPRN if known.",
+                      "description": "Asked when an offer has been accepted (13.1.1 is Yes).",
+                      "properties": {
+                        "line1": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "line2": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "string"
+                        },
+                        "line3": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "string"
+                        },
+                        "town": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "string"
+                        },
+                        "postcode": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uprn": {
+                          "vmcRef": "13.1.1.1",
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "onwardOfferAccepted": {
+                      "vmcRef": "13.1.1",
+                      "required": [
+                        "yesNo"
+                      ],
+                      "discriminator": {
+                        "propertyName": "yesNo"
+                      },
+                      "properties": {
+                        "yesNo": {
+                          "vmcRef": "13.1.1",
+                          "type": "string"
+                        }
+                      },
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "yesNo": {
+                              "enum": [
+                                "No"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "required": [
+                            "propertyDependencyBuildType"
+                          ],
+                          "properties": {
+                            "onwardSellingAgent": {
+                              "vmcRef": "13.1.1.2",
+                              "title": "Which estate agent is marketing the property you are purchasing? (if known)",
+                              "type": "string"
+                            },
+                            "propertyDependencyBuildType": {
+                              "vmcRef": "13.1.1.3",
+                              "type": "string",
+                              "enum": [
+                                "Existing Residential",
+                                "New Build"
+                              ]
+                            },
+                            "yesNo": {
+                              "enum": [
+                                "Yes"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "yesNo": {
+                      "enum": [
+                        "Yes"
+                      ]
+                    },
+                    "propertyDependencyType": {
+                      "enum": [
+                        "Sale",
+                        "Purchase",
+                        "Remortgage"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trust.propdata.org.uk/schemas/v3/overlays/extensions/op.json",
+  "$comment": "Onward purchase follow-up questions to TA6 6th edition 13.1, proposed by ViewMyChain (VMC); not on the printed form"
+}

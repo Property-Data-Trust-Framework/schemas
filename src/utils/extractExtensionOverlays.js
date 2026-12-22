@@ -351,6 +351,19 @@ const extensionMappings = {
       "/properties/propertyPack/properties/legalBoundaries",
     ],
   },
+
+  // Onward purchase questions proposed by ViewMyChain (VMC). They follow TA6
+  // 6th edition question 13.1 but are not on the printed form, so they carry
+  // their own marker (vmcRef) and ta6ed6 stays as printed.
+  op: {
+    name: "onwardPurchase",
+    description:
+      "Onward purchase follow-up questions to TA6 6th edition 13.1, proposed by ViewMyChain (VMC); not on the printed form",
+    refType: "vmcRef",
+    paths: [
+      "/properties/propertyPack/properties/completionAndMoving/properties/otherPropertyInChain",
+    ],
+  },
 };
 
 // Function to extract properties at specific paths with given ref type
