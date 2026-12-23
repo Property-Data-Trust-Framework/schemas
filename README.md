@@ -214,6 +214,17 @@ const schema = getTransactionSchema(schemaId, ["nts2023", ...sef25]);
 | Material Issue | `mi` | Other material issue upfront |
 | Title Restrictions | `tr` | Title restrictions for freehold |
 
+**TA6 6th Edition Add-ons (not on the printed form):**
+
+| Extension | Code | Description | Proposed by |
+| --- | --- | --- | --- |
+| Onward Purchase | `op` | Follow-up questions to 13.1: offer accepted, address, agent, build type | ViewMyChain (VMC) |
+
+```javascript
+// The form as printed, plus the onward purchase questions
+const schema = getTransactionSchema(schemaId, ["ta6ed6", "op"]);
+```
+
 [View full SEF25 UI spec →](docs/sef25-extensions-ui-spec.md) | [View all extensions →](src/schemas/v3/overlays/README.md#extension-overlays)
 
 ## Usage Examples

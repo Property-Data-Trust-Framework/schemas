@@ -31641,12 +31641,16 @@
                     "dependentPropertyAddress": {
                       "baspi4Ref": "B7.2.3",
                       "baspi5Ref": "B7.2.3",
+                      "vmcRef": "13.1.1.1",
                       "title": "Address",
+                      "vmcTitle": "Please provide the address of the property you are purchasing, including postcode and UPRN if known.",
+                      "vmcDescription": "Asked when an offer has been accepted (13.1.1 is Yes). An existing home needs a postcode. For a new build with no street address or postcode yet, enter the plot number and development name in address line 1 and leave the postcode blank.",
                       "type": "object",
                       "properties": {
                         "line1": {
                           "baspi4Ref": "B7.2.3.1",
                           "baspi5Ref": "B7.2.3.1",
+                          "vmcRef": "13.1.1.1",
                           "title": "Address line 1",
                           "type": "string",
                           "minLength": 1
@@ -31654,31 +31658,87 @@
                         "line2": {
                           "baspi4Ref": "B7.2.3.2",
                           "baspi5Ref": "B7.2.3.2",
+                          "vmcRef": "13.1.1.1",
                           "title": "Address line 2",
                           "type": "string"
                         },
                         "line3": {
                           "baspi4Ref": "B7.2.3.3",
                           "baspi5Ref": "B7.2.3.3",
+                          "vmcRef": "13.1.1.1",
                           "title": "Address line 3",
                           "type": "string"
                         },
                         "town": {
                           "baspi4Ref": "B7.2.3.4",
                           "baspi5Ref": "B7.2.3.4",
+                          "vmcRef": "13.1.1.1",
                           "title": "Town",
                           "type": "string"
                         },
                         "postcode": {
                           "baspi4Ref": "B7.2.3.5",
                           "baspi5Ref": "B7.2.3.5",
+                          "vmcRef": "13.1.1.1",
                           "title": "Postcode",
                           "type": "string",
                           "minLength": 1
+                        },
+                        "uprn": {
+                          "vmcRef": "13.1.1.1",
+                          "title": "Unique Property Reference Number",
+                          "type": "integer"
                         }
                       },
                       "baspi4Required": ["line1", "postcode"],
-                      "baspi5Required": ["line1", "postcode"]
+                      "baspi5Required": ["line1", "postcode"],
+                      "vmcRequired": ["line1"]
+                    },
+                    "onwardOfferAccepted": {
+                      "vmcRef": "13.1.1",
+                      "title": "Have you already had an offer accepted on your next property?",
+                      "type": "object",
+                      "properties": {
+                        "yesNo": {
+                          "vmcRef": "13.1.1",
+                          "type": "string",
+                          "title": "",
+                          "enum": ["Yes", "No"]
+                        }
+                      },
+                      "vmcRequired": ["yesNo"],
+                      "discriminator": {
+                        "propertyName": "yesNo"
+                      },
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "yesNo": {
+                              "enum": ["No"]
+                            }
+                          }
+                        },
+                        {
+                          "properties": {
+                            "yesNo": {
+                              "enum": ["Yes"]
+                            },
+                            "onwardSellingAgent": {
+                              "vmcRef": "13.1.1.2",
+                              "title": "Estate agent marketing the property you are purchasing",
+                              "vmcTitle": "Which estate agent is marketing the property you are purchasing? (if known)",
+                              "type": "string"
+                            },
+                            "propertyDependencyBuildType": {
+                              "vmcRef": "13.1.1.3",
+                              "title": "Is the property you are purchasing an existing home or a new build?",
+                              "type": "string",
+                              "enum": ["Existing Residential", "New Build"]
+                            }
+                          },
+                          "vmcRequired": ["propertyDependencyBuildType"]
+                        }
+                      ]
                     }
                   },
                   "baspi4Required": [
@@ -31688,7 +31748,8 @@
                   "baspi5Required": [
                     "propertyDependencyType",
                     "dependentPropertyAddress"
-                  ]
+                  ],
+                  "vmcRequired": ["onwardOfferAccepted"]
                 }
               ]
             },

@@ -45,7 +45,7 @@ const extractFields = [
   "sef25",
 ];
 
-const metadataFields = [...extractFields, "ta6ed6Compat"];
+const metadataFields = [...extractFields, "ta6ed6Compat", "vmc"];
 
 const flattenSkeleton = (schema) => {
   if (!schema) return undefined;

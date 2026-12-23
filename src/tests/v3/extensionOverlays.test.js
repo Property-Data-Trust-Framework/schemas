@@ -243,6 +243,7 @@ describe("Extension Overlays", () => {
         "tr", // SEF25 (new)
         "ac", // SEF25 (new)
         "ta", // Compatibility
+        "op", // Onward purchase (VMC)
       ];
 
       expect(Object.keys(extensionOverlays).sort()).toEqual(

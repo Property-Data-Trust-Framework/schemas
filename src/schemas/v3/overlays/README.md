@@ -96,6 +96,14 @@ The `extensions/` directory contains modular overlays that add specific NTS2 fea
 |-----------|------------|-------------|-----------|-------|
 | `oc.json` | `"oc"` | Other Property Chain | - | Chain dependency information |
 
+### TA6 6th Edition Add-ons
+
+These questions are not on the printed TA6. They are optional, use their own reference attribute, and leave the `ta6ed6` overlay as printed. Merge them on top of `ta6ed6`: `["ta6ed6", "op"]`.
+
+| Extension | String Key | Description | Reference | Proposed by |
+|-----------|------------|-------------|-----------|-------------|
+| `op.json` | `"op"` | Onward Purchase: follow-up questions to 13.1 | 13.1.1 to 13.1.1.3 (`vmcRef`) | ViewMyChain (VMC) |
+
 ## Usage Examples
 
 ### Basic Form Overlay
@@ -205,6 +213,7 @@ Each overlay uses form-specific reference attributes:
 - `con29RRef` / `con29DWRef` - Search form references
 - `rdsRef` - Residential Development Survey references
 - `piqRef` - Property Information Questionnaire references
+- `vmcRef` - Questions proposed by ViewMyChain (VMC), not on a printed form
 
 ### Discriminator Support
 
