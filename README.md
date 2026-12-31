@@ -273,7 +273,7 @@ if (validator(propertyData)) {
 
 ### Chain and Sale Progress
 
-Optional fields under `milestones` and `chain` show how far a sale has got and where it sits in its chain. The links of a chain hold identifiers instead of other households' details. [View the fields, rules and an example →](docs/chain-and-sale-progress.md)
+Optional fields under `milestones` and `chain` show how far a sale has got and where it sits in its chain. The links of a chain hold identifiers and each sale's place in the chain, not the names or addresses of other households. [View the fields, rules and an example →](docs/chain-and-sale-progress.md)
 
 ### Verified Claims & Data Provenance
 
