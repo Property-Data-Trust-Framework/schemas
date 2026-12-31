@@ -47638,6 +47638,76 @@
               }
             }
           }
+        },
+        "chainId": {
+          "title": "UUID for the chain",
+          "description": "The same value is used by every transaction in the chain. It is random, never made from an address, a UPRN or a name",
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+        },
+        "thisLink": {
+          "title": "This transaction's link",
+          "description": "The linkId, in links, of the sale this transaction describes",
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+        },
+        "linksAsOf": {
+          "title": "Date of the list",
+          "description": "When the list of links was last known to be right",
+          "type": "string",
+          "format": "date-time"
+        },
+        "links": {
+          "title": "Links in the chain",
+          "description": "The sales in the chain that are known, by reference only. The top of the chain is the sale whose seller is not buying, and the bottom is the sale whose buyer is not selling. An entry has no field for a name, an address or a UPRN, and any field not listed here is refused",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "linkId",
+                "transactionId",
+                "buyingFrom",
+                "isTopOfChain",
+                "isBottomOfChain"
+              ]
+            },
+            "required": ["linkId"],
+            "properties": {
+              "linkId": {
+                "title": "UUID for the link",
+                "description": "Random, unique, and never made from an address, a UPRN or a name",
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+              },
+              "transactionId": {
+                "title": "UUID for the transaction",
+                "description": "The PDTF transaction for this sale, where there is one. It gives no access by itself. Never put a name, an address or a UPRN here",
+                "type": "string"
+              },
+              "buyingFrom": {
+                "title": "Buying from",
+                "description": "The linkId of each sale in which this seller is the buyer: the next sale up the chain",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+                }
+              },
+              "isTopOfChain": {
+                "title": "Top of the chain",
+                "description": "True when it is confirmed that this seller is not buying another property. False when they are, or want to, and that sale is not in the list. Absent when it is not known",
+                "type": "boolean"
+              },
+              "isBottomOfChain": {
+                "title": "Bottom of the chain",
+                "description": "True when it is confirmed that this buyer is not selling another property. False when they are, or want to, and that sale is not in the list. Absent when it is not known or there is no buyer yet",
+                "type": "boolean"
+              }
+            }
+          }
         }
       },
       "buyersSale": {
@@ -47851,6 +47921,111 @@
               "description": "The actual date the property sale was completed",
               "type": "string",
               "format": "date-time"
+            }
+          }
+        },
+        "memorandumOfSaleSent": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the estate agent sent the memorandum of sale to the buyer, the seller and their conveyancers",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "sellersConveyancerInstructed": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the seller's conveyancer accepted instructions to act for the seller",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "buyersConveyancerInstructed": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the buyer's conveyancer accepted instructions to act for the buyer",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "draftContractSent": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the seller's conveyancer sent the draft contract pack to the buyer's conveyancer",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "funding": {
+          "description": "The progress of the buyer's mortgage. Each date is given only where the buyer has consented to sharing that date; consent to share one does not cover the other. If this is absent, no date was shared, and nothing else follows from that. Whether the buyer needs a mortgage is recorded in the offer's buyerCircumstances.requiresMortgage",
+          "type": "object",
+          "properties": {
+            "started": {
+              "description": "The date the buyer submitted a full mortgage application to the lender",
+              "type": "string",
+              "format": "date-time"
+            },
+            "completed": {
+              "description": "The date the lender issued the formal mortgage offer",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "fallThrough": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the agreed sale collapsed before exchange of contracts. When a new offer is accepted, this date moves to previousSales and is cleared here",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "withdrawn": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "description": "The date the seller took the property off the market. It applies only while the status is Cancelled",
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "previousSales": {
+          "description": "Earlier agreed sales in this transaction that fell through, oldest first. Where this is given, a memorandumOfSaleSent, buyersConveyancerInstructed, draftContractSent, funding, searches, enquiries or fallThrough date on or before the last fall-through listed here belongs to an earlier sale. Compare the dates only, not the times",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "soldSubjectToContract": {
+                "type": "object",
+                "properties": {
+                  "completed": {
+                    "description": "The date the earlier offer was accepted",
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "fallThrough": {
+                "type": "object",
+                "properties": {
+                  "completed": {
+                    "description": "The date the earlier sale collapsed before exchange of contracts",
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
             }
           }
         }
